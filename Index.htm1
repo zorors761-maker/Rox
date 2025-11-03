@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ad Redirect</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #222;
+    }
+    .ad-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .countdown {
+      font-size: 18px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ad-container" id="adContainer"></div>
+  <div class="countdown" id="countdown">Redirecting in 5 seconds...</div>
+
+  <script>
+    // === CONFIGURATION ===
+    const adCode = `
+      <script async="async" data-cfasync="false" src="//pl25907370.effectivegatecpm.com/e0a4661c3a692ee26652303edd7dddf6/invoke.js"><\/script>
+      <div id="container-e0a4661c3a692ee26652303edd7dddf6"></div>
+    `;
+    const targetURL = "https://youtu.be/wK8rszxFQ10?si=a38l6mt3p42IQFRX"; // Redirect destination
+    const waitTime = 5; // Seconds before redirect
+
+    // === LOGIC ===
+    document.getElementById("adContainer").innerHTML = adCode;
+
+    let timeLeft = waitTime;
+    const countdown = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      if (timeLeft > 0) {
+        countdown.textContent = `Redirecting in ${timeLeft} seconds...`;
+      } else {
+        clearInterval(timer);
+        countdown.textContent = "Redirecting now...";
+        window.location.href = targetURL;
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
+
+هل هدا الكود صحيح وجاهز
